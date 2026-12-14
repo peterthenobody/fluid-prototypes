@@ -6,40 +6,35 @@
   <title>Fluid Equity Prototypes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --deep: #0b1622;
       --ink: #102030;
-      --panel: #163044;
-      --line: #2c4a5e;
-      --ivory: #f4f1ea;
-      --mute: #b7c3ce;
+      --deep: #0b1622;
       --teal: #10b090;
-      --mint: #7ee0c8;
+      --ivory: #f7f4ef;
+      --mute: #8a9ba8;
+      --line: #1e2d3d;
+      --panel: #12202e;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
+      font-family: 'Outfit', system-ui, sans-serif;
       background: var(--deep);
       color: var(--ivory);
-      font-family: Outfit, ui-sans-serif, system-ui, sans-serif;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
+      line-height: 1.5;
     }
-    h1, h2 { font-family: Fraunces, Georgia, serif; font-weight: 520; }
-    h1 { font-size: 3.5rem; margin: 0 0 0.5rem; text-align: center; }
-    .subtitle { color: var(--mute); text-align: center; max-width: 36rem; margin-bottom: 3rem; font-size: 1.15rem; }
+    h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 400; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+    header { text-align: center; padding: 4rem 1.5rem 2rem; }
+    header h1 { font-size: clamp(2.5rem, 6vw, 4rem); margin-bottom: 1rem; }
+    header p { color: var(--mute); max-width: 40rem; margin: 0 auto 2rem; font-size: 1.125rem; }
     .cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 1.5rem;
-      width: 100%;
-      max-width: 900px;
+      margin: 3rem 0;
     }
     .card {
       background: var(--panel);
@@ -49,46 +44,58 @@
       text-decoration: none;
       color: inherit;
       transition: border-color 0.2s, transform 0.2s;
+      display: flex;
+      flex-direction: column;
     }
-    .card:hover {
-      border-color: var(--teal);
-      transform: translateY(-4px);
-    }
-    .card h2 { margin: 0 0 0.75rem; font-size: 1.75rem; }
-    .card p { color: var(--mute); margin: 0 0 1.5rem; line-height: 1.5; }
+    .card:hover { border-color: var(--teal); transform: translateY(-4px); }
+    .card h2 { font-size: 1.75rem; margin-bottom: 0.75rem; }
+    .card p { color: var(--mute); flex-grow: 1; margin-bottom: 1.5rem; }
     .cta {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: var(--teal);
       color: var(--deep);
+      font-weight: 600;
       padding: 0.75rem 1.5rem;
       border-radius: 9999px;
-      font-weight: 500;
       text-decoration: none;
+      align-self: flex-start;
     }
     .disclaimer {
-      margin-top: 3rem;
+      text-align: center;
       color: var(--mute);
       font-size: 0.875rem;
-      text-align: center;
-      max-width: 40rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--line);
     }
   </style>
 </head>
 <body>
-  <h1>Fluid Equity Prototypes</h1>
-  <p class="subtitle">Two working models. Clear entrances. Not offers or live programs.</p>
-  <div class="cards">
-    <a class="card" href="https://fluidequity.net/entry/demo" target="_blank">
-      <h2>Fluid Entry</h2>
-      <p>Household credits for staying. Earn for on-time rent, a meeting, and a stewardship task. Vesting and portable across buildings. Contractual, not ownership.</p>
-      <span class="cta">Enter Entry demo</span>
-    </a>
-    <a class="card" href="#ledger" onclick="alert('Deploy the fluid-equity-ledger repo to Vercel and update this link to your new URL.'); return false;">
-      <h2>Fluid Equity Ledger</h2>
-      <p>Residual equity model. Resident, investor, and operator views on one shared book. Capped residual after costs and preferred, with moves and Glass Box tracking.</p>
-      <span class="cta">Enter Ledger prototype</span>
-    </a>
+  <header>
+    <h1>Fluid Equity Prototypes</h1>
+    <p>Interactive working models of the Fluid Equity residual equity system and the Fluid Entry household credits program. Illustrative only — not offers or live accounts.</p>
+  </header>
+
+  <div class="container">
+    <div class="cards">
+      <a href="https://fluidequity.net/entry/demo" class="card" target="_blank">
+        <h2>Fluid Entry Credits</h2>
+        <p>Households earn contractual credits ($55 per month) by paying rent on time, attending a resident meeting, and completing one stewardship task. Credits vest over time (example 36 months), are portable across network buildings, and can later be cashed for approved uses. Not ownership.</p>
+        <span class="cta">Open Entry Demo</span>
+      </a>
+
+      <a href="#ledger" class="card" onclick="alert('Deploy the fluid-equity-ledger repo to Vercel and update this link to the live URL.'); return false;">
+        <h2>Fluid Equity Ledger</h2>
+        <p>Full residual equity model. Residents build a capped (25%) balance from rent after costs and investor preferred returns. Explore resident, investor, and operator views on one shared Glass Box book — waterfall, vesting, moves, and transparent tracking.</p>
+        <span class="cta">Open Ledger Prototype</span>
+      </a>
+    </div>
+
+    <div class="disclaimer">
+      Both prototypes are illustrative working models. Names, numbers, buildings, and balances are examples. Not an offer to invest, not a live program, and not an account.
+    </div>
   </div>
-  <p class="disclaimer">Illustrative working models only. Names, numbers, and buildings are examples. Not an offer to invest or a live account.</p>
 </body>
 </html>
